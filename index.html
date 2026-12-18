@@ -599,7 +599,7 @@ function arrange(p, o) { // o: level beginner|easy|full|original, key easy|origi
     else if (o.level !== 'beginner') {
       const ov = p.lhEdit && p.lhEdit[o.level] && p.lhEdit[o.level][mi];
       let base = ov ? ov.map(up) : o.level === 'full' && m.lh ? m.lh.map(up) : makeLH(p, m, o.level, sh);
-      if (mi === p.measures.length - 1 && !ov && !m.lh && o.level === 'full') { const f = base.find(e => e.p != null); if (f) base = [{ d: m.len, p: f.p, s: f.s }]; }
+      if (mi === p.measures.length - 1 && !ov && !m.lh && o.level === 'full') { const segs = chordSegs(m), from = m.len - (segs.length ? segs[segs.length - 1].len : m.len); let t = 0; const f = base.find(e => { const hit = e.p != null && t >= from; t += e.d; return hit; }) || base.find(e => e.p != null); if (f) base = [{ d: m.len, p: f.p, s: f.s }]; } // end on the last chord's root
       lh = base.map((e, i) => ({ d: e.d, p: e.p, s: e.p == null ? 0 : simpleSpell(e.s), tie: e.tie, id: 'l-' + mi + '-' + i }));
     }
     return { idx: mi, len: m.len, rh, lh, rs: m.rs, re: m.re, e: m.e, dbl: m.dbl };
@@ -1300,6 +1300,14 @@ L:1/4
 Q:1/4=104
 K:C
 "C"CCCD|"C"E2"G"D2|"C"CE"G"DD|"C"C4|"C"CCCD|"C"E2"G"D2|"C"CE"G"DD|"C"C4|"G"DDDD|"Am"A,2A,2|"G"DCB,A,|"G"G,4|"C"CCCD|"C"E2"G"D2|"C"CE"G"DD|"C"C4|]` },
+{ id: 'alouette', ok: 1, cat: 'kids', title: 'Alouette', by: 'Traditional French-Canadian', alt: ['gentille alouette', 'je te plumerai'], abc: `X:1
+M:4/4
+L:1/8
+Q:1/4=120
+K:G
+"G"G3AB2B2|"D"AGAB"G"G2D2|"G"G3AB2"Em"B2|"Am"AG"D7"AB"G"G4||
+"G"GGGGGBd2|"D"dedc"G"BAG2|"D"ddd2DDD2|"D"ddd2DDD2|"D7"d2c2B2A2||
+"G"G3AB2B2|"D"AGAB"G"G2D2|"G"G3AB2"Em"B2|"Am"AG"D7"AB"G"G4|]` },
 { id: 'saints', ok: 1, cat: 'kids', title: 'When the Saints Go Marching In', by: 'Traditional', alt: ['oh when the saints'], abc: `X:1
 M:4/4
 L:1/4
@@ -2309,7 +2317,7 @@ const CATALOG = [
 
 /* iPad player: library, live sheet, playback, piano keys. Works offline. */
 (() => {
-  const $ = id => document.getElementById(id), VERSION = '2026-11-22-12de7a', DATA_N = 37;
+  const $ = id => document.getElementById(id), VERSION = '2026-12-18-dc3aee', DATA_N = 37;
   /* Inside the Xcode app the page talks to the native side; elsewhere this is off. */
   const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native, NATIVE = !!bridge, waiting = {}; let callId = 0;
   const native = (cmd, arg) => new Promise(res => { const id = ++callId; waiting[id] = res; bridge.postMessage({ id, cmd, arg: arg === undefined ? null : arg }); });

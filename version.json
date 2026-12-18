@@ -1,10 +1,10 @@
 {
- "version": "2026-11-22-12de7a",
- "built": 1795371668,
+ "version": "2026-12-18-dc3aee",
+ "built": 1797625515,
  "files": [
   {
    "path": "index.html",
-   "sha256": "7c37d9d72fcb22b80da38180c2e51b28c3ee4b4fead62c4e48be7bc5e6a3b59d"
+   "sha256": "b632790253a59f682564048d29db6e4eae312c65fdbd5532148b2846b24b96a7"
   },
   {
    "path": "data/b001.json",
